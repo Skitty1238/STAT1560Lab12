@@ -264,8 +264,9 @@ simulate_arrivals <- function(rates, start_time, end_time) {
     stop("Invalid window")
   }
   
-  # change missing rates to be zero
-  rates$rate[is.na(rates$rate)] <- 0
+  if (anyNA(rates$rate)) {
+    stop("Missing arrival rates")
+  }
   
   if (any(rates$rate < 0)) {
     stop("Invalid arrival rates")

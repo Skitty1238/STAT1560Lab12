@@ -141,7 +141,7 @@ demand_placement <- function(rates, total_bikes) {
   # calculate estimated daily outgoing demand for each station
   placements <- rates %>%
     group_by(station = origin) %>%
-    summarise(demand = sum(rate, na.rm = TRUE)) %>% # get total demand rate for each station
+    summarise(demand = sum(rate)) %>% # get total demand rate for each station
     ungroup()
   
   # calculate total daily demand across all stations

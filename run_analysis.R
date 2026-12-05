@@ -34,6 +34,19 @@ bikes <- read_csv("../../Data/sample_bike.csv",
 # estimate hourly arrival rates for each origin/destination pair
 rates <- estimate_arrival_rates(bikes, window_start, window_end)
 
+# handle missing arrival rates
+overall_mean <- mean(rates$rate, na.rm = TRUE)
+
+rates <- rates %>%
+  group_by(origin, destination) %>%
+  mutate(rate = if_else(is.na(rate),
+                        mean(rate, na.rm = TRUE),
+                        rate)) %>%
+  ungroup()
+
+# use overall mean if all hourly rates for a pair were missing
+rates$rate[is.na(rates$rate)] <- overall_mean
+
 # get all stations 
 stations <- unique(rates$origin)
 
@@ -120,13 +133,14 @@ summary_results <- all_results %>%
 
 summary_results
 
-# PLOTS
+# RESULTS
 
 # compare proportion of incomplete trips across approaches
 comparison_plot <- ggplot(
   all_results,
   aes(x = approach,
-      y = prop_incomplete)) +
+      y = prop_incomplete,
+      fill = approach)) +
   geom_boxplot() +
   labs(
     title = "Comparison of Bike Placement Approaches",
@@ -135,7 +149,4 @@ comparison_plot <- ggplot(
   theme_minimal()
 
 comparison_plot
-
-# SAVE RESULTS
-
 
