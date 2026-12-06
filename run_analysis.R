@@ -152,3 +152,20 @@ comparison_plot <- ggplot(
 
 comparison_plot
 
+
+# Saving results
+
+# save summary table
+write_csv(summary_results, "results/summary_results.csv")
+
+# save simulation results for all days
+write_csv(all_results, "results/all_results.csv")
+
+# save comparison plot
+ggsave(
+  "results/comparison_plot.png",
+  plot = comparison_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
