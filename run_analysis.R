@@ -8,7 +8,7 @@ source("./placement_functions.R")
 
 # simulation settings
 total_bikes <- 100
-n_sims <- 10
+n_sims <- 150
 
 # observation window for estimating demand
 window_start <- "2022-02-16"
@@ -118,7 +118,8 @@ even_results$approach <- "Even"
 demand_results$approach <- "Demand-based"
 
 # combine results from both approaches
-all_results <- rbind(even_results, demand_results)
+all_results <- rbind(even_results, demand_results) %>%
+  mutate(total_served = total_trips - total_incomplete)
 
 # calculate average metrics across all simulated days
 summary_results <- all_results %>%
@@ -126,6 +127,7 @@ summary_results <- all_results %>%
   summarise(
     avg_total_trips = mean(total_trips),
     avg_total_incomplete = mean(total_incomplete),
+    avg_total_served = mean(total_served),
     avg_mean_incomplete = mean(mean_incomplete),
     avg_prop_incomplete = mean(prop_incomplete, na.rm = TRUE)
   ) %>%
