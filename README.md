@@ -6,7 +6,7 @@ STAT1560 Lab12
 - `bike_functions.R`: Contains functions for estimating hourly arrival rates (`estimate_arrival_rates()`) and simulating customer requests (`simulate_arrivals()`).
 - `placement_functions.R`: Contains functions for generating even and demand-based placements (`even_placement()` and `demand_placement()`) and evaluating incomplete trips (`incomplete_trips_info()`).
 - `run_analysis.R`: Runs the simulation, compares both placements, and generates summary statistics and a boxplot.
-- `tests/`: Contains individual function tests and an end-to-end integration test.
+- `tests/`: Contains individual function tests and a full integration test.
 - `results/`: Contains the generated tables and figure.
 
 ## Required Packages
